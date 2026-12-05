@@ -108,6 +108,8 @@ static int bq27xxx_battery_hdq_add_slave(struct w1_slave *sl)
 		di->cache_only = true;
 		di->cache_refresh_ms = 30000;
 		if (of_device_is_compatible(sl->dev.of_node,
+					    "apple,d10-bq27545") ||
+		    of_device_is_compatible(sl->dev.of_node,
 					    "apple,d11-bq27545") ||
 		    of_device_is_compatible(sl->dev.of_node,
 					    "apple,d111-bq27545")) {
@@ -146,6 +148,7 @@ static const struct w1_family_ops bq27xxx_battery_hdq_fops = {
 };
 
 static const struct of_device_id bq27xxx_battery_hdq_of_match[] = {
+	{ .compatible = "apple,d10-bq27545", .data = (void *)BQ27545 },
 	{ .compatible = "apple,d11-bq27545", .data = (void *)BQ27545 },
 	{ .compatible = "apple,d111-bq27545", .data = (void *)BQ27545 },
 	{ .compatible = "ti,bq27545-hdq", .data = (void *)BQ27545 },
