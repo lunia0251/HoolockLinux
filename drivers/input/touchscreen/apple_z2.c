@@ -2211,6 +2211,16 @@ static const struct apple_z2_chip_info apple_z2_j172_info = {
 	.variant = APPLE_Z2_VARIANT_J172,
 };
 
+/*
+ * The D10 ADT carries the same touch calibration layout as D111
+ * (multi-touch-calibration is exactly 0x400 bytes), so reuse the
+ * hardware-validated D111 protocol until a D10 capture says otherwise.
+ */
+static const struct apple_z2_chip_info apple_z2_d10_info = {
+	.name = "iPhone9,1 Touchscreen",
+	.variant = APPLE_Z2_VARIANT_D111,
+};
+
 static const struct apple_z2_chip_info apple_z2_d11_info = {
 	.name = "iPhone9,2 Touchscreen",
 	.variant = APPLE_Z2_VARIANT_D11,
@@ -2415,6 +2425,7 @@ static const struct of_device_id apple_z2_of_match[] = {
 	{ .compatible = "apple,j293-touchbar", .data = &apple_z2_j293_info },
 	{ .compatible = "apple,j493-touchbar", .data = &apple_z2_j493_info },
 	{ .compatible = "apple,j172-touchscreen", .data = &apple_z2_j172_info },
+	{ .compatible = "apple,d10-touchscreen", .data = &apple_z2_d10_info },
 	{ .compatible = "apple,d11-touchscreen", .data = &apple_z2_d11_info },
 	{ .compatible = "apple,d111-touchscreen", .data = &apple_z2_d111_info },
 	{}
@@ -2425,6 +2436,7 @@ static struct spi_device_id apple_z2_of_id[] = {
 	{ .name = "j293-touchbar", .driver_data = (kernel_ulong_t)&apple_z2_j293_info },
 	{ .name = "j493-touchbar", .driver_data = (kernel_ulong_t)&apple_z2_j493_info },
 	{ .name = "j172-touchscreen", .driver_data = (kernel_ulong_t)&apple_z2_j172_info },
+	{ .name = "d10-touchscreen", .driver_data = (kernel_ulong_t)&apple_z2_d10_info },
 	{ .name = "d11-touchscreen", .driver_data = (kernel_ulong_t)&apple_z2_d11_info },
 	{ .name = "d111-touchscreen", .driver_data = (kernel_ulong_t)&apple_z2_d111_info },
 	{}
