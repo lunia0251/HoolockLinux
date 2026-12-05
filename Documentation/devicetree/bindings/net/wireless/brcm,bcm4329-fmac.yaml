@@ -58,6 +58,7 @@ properties:
           - pci14e4,449d  # BCM43752
       - items:
           - enum:
+              - apple,d10-bcm4355-wifi
               - apple,d11-bcm4355-wifi
               - apple,d111-bcm4355-wifi
           - const: pci14e4,43dc
