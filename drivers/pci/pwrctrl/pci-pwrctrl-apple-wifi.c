@@ -192,6 +192,10 @@ static int apple_wifi_pwrctrl_probe(struct platform_device *pdev)
 
 static const struct of_device_id apple_wifi_pwrctrl_of_match[] = {
 	{
+		.compatible = "apple,d10-bcm4355-wifi",
+		.data = &apple_iphone7_plus_wifi_data,
+	},
+	{
 		.compatible = "apple,d11-bcm4355-wifi",
 		.data = &apple_iphone7_plus_wifi_data,
 	},
